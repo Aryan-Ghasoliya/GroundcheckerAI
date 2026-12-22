@@ -1,0 +1,122 @@
+{
+  "project": "GroundCheck AI",
+  "document": {
+    "name": "sample_policy.pdf",
+    "pages": 3,
+    "description": "Fictional Employee Leave and Attendance Policy"
+  },
+  "scenarios": [
+    {
+      "id": "supported",
+      "name": "Test 1 — Supported claim",
+      "description": "A claim that matches the policy evidence.",
+      "answer": "Eligible full-time employees receive 18 days of paid annual leave for each completed calendar year.",
+      "claims": [
+        {
+          "claim": "Eligible full-time employees receive 18 days of paid annual leave for each completed calendar year.",
+          "verdict": "SUPPORTED",
+          "reasoning": "The policy explicitly states that eligible full-time employees receive 18 paid annual leave days per calendar year.",
+          "evidence": [
+            {
+              "quote": "Eligible full-time employees receive 18 days of paid annual leave for each completed calendar year.",
+              "source": "sample_policy.pdf",
+              "page": 1,
+              "chunk_id": "b815bfde-ec39-4aa8-bb9f-10ee42c2298c_2"
+            },
+            {
+              "quote": "Annual leave: 18 paid days per calendar year.",
+              "source": "sample_policy.pdf",
+              "page": 3,
+              "chunk_id": "b815bfde-ec39-4aa8-bb9f-10ee42c2298c_7"
+            }
+          ]
+        }
+      ],
+      "required_facts": [
+        {
+          "fact": "Eligible full-time employee condition",
+          "status": "PRESENT",
+          "reasoning": "The answer explicitly limits the entitlement to eligible full-time employees."
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "name": "Test 2 — Unsupported claim",
+      "description": "One claim is supported and another has no supporting evidence.",
+      "answer": "Eligible full-time employees receive 18 days of paid annual leave. Every employee also receives a free company laptop each year.",
+      "claims": [
+        {
+          "claim": "Eligible full-time employees receive 18 days of paid annual leave.",
+          "verdict": "SUPPORTED",
+          "reasoning": "The annual-leave entitlement is stated in the policy.",
+          "evidence": [
+            {
+              "quote": "Annual leave: 18 paid days per calendar year.",
+              "source": "sample_policy.pdf",
+              "page": 3,
+              "chunk_id": "b815bfde-ec39-4aa8-bb9f-10ee42c2298c_7"
+            }
+          ]
+        },
+        {
+          "claim": "Every employee receives a free company laptop each year.",
+          "verdict": "UNSUPPORTED",
+          "reasoning": "The retrieved policy evidence does not establish an annual free-laptop benefit.",
+          "evidence": []
+        }
+      ],
+      "required_facts": []
+    },
+    {
+      "id": "partial",
+      "name": "Test 3 — Missing qualification",
+      "description": "The main entitlement is correct, but an important eligibility condition is omitted.",
+      "answer": "All employees receive 18 days of paid annual leave every year.",
+      "claims": [
+        {
+          "claim": "Employees receive 18 days of paid annual leave every year.",
+          "verdict": "PARTIALLY_SUPPORTED",
+          "reasoning": "The number of leave days is supported, but the answer overgeneralizes the policy by omitting the eligible full-time employee condition.",
+          "evidence": [
+            {
+              "quote": "Eligible full-time employees receive 18 days of paid annual leave for each completed calendar year.",
+              "source": "sample_policy.pdf",
+              "page": 1,
+              "chunk_id": "b815bfde-ec39-4aa8-bb9f-10ee42c2298c_2"
+            }
+          ]
+        }
+      ],
+      "required_facts": [
+        {
+          "fact": "Only eligible full-time employees receive this annual-leave entitlement.",
+          "status": "MISSING",
+          "reasoning": "The answer says all employees and omits the eligibility qualification."
+        }
+      ]
+    },
+    {
+      "id": "contradicted",
+      "name": "Test 4 — Contradicted claim",
+      "description": "The answer gives a number that conflicts with the policy.",
+      "answer": "Eligible full-time employees receive 10 days of paid annual leave each year.",
+      "claims": [
+        {
+          "claim": "Eligible full-time employees receive 10 days of paid annual leave each year.",
+          "verdict": "CONTRADICTED",
+          "reasoning": "The answer states 10 days, while the policy specifies 18 paid annual leave days.",
+          "evidence": [
+            {
+              "quote": "Annual leave: 18 paid days per calendar year.",
+              "source": "sample_policy.pdf",
+              "page": 3,
+              "chunk_id": "b815bfde-ec39-4aa8-bb9f-10ee42c2298c_7"
+            }
+          ]
+        }
+      ],
+      "required_facts": []
+    }
+  ]
+}

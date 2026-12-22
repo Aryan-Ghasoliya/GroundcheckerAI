@@ -4,6 +4,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from pydantic import BaseModel, Field
+from fastapi.middleware.cors import CORSMiddleware
 
 from core.rag import generate_answer
 from core.verification_service import verify_answer
@@ -37,6 +38,20 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# ==========================================
+# CORS CONFIGURATION
+# ==========================================
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"]
+)
 
 # ==========================================
 # RESPONSE MODELS

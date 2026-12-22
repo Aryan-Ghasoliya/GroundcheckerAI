@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GroundCheck AI — inspect AI answers, verify claims, and review supporting evidence.">
+  <title>GroundCheck AI | Answer Verification</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="GroundCheck AI home">
+        <span class="brand-mark">G</span>
+        <span><strong>GroundCheck</strong><small>AI VERIFICATION</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <button class="nav-item active" type="button"><span>▦</span> Overview</button>
+      <button class="nav-item" type="button" id="navEvidence"><span>◫</span> Evidence library</button>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <div><strong>Demo environment</strong><small>Sample data · No API calls</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">AI RELIABILITY WORKSPACE</div>
+          <h1>Answer verification</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="demo-pill"><span></span> Interactive demo</span>
+          <div class="avatar">GC</div>
+        </div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <h2>Verify what your AI says.</h2>
+          <p>Break an answer into claims, compare each claim with source evidence, and identify missing information.</p>
+        </div>
+        <div class="sample-select-wrap">
+          <label for="scenarioSelect">LOAD TEST SCENARIO</label>
+          <select id="scenarioSelect"></select>
+        </div>
+      </section>
+
+      <section class="document-strip panel">
+        <div class="doc-icon">PDF</div>
+        <div class="doc-info">
+          <strong id="documentName">sample_policy.pdf</strong>
+          <span id="documentMeta">Reference document · 3 pages · Sample policy</span>
+        </div>
+        <span class="source-badge">REFERENCE SOURCE</span>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="panel answer-panel">
+          <div class="panel-heading">
+            <div><span class="step">01</span><h3>AI-generated answer</h3></div>
+            <span class="muted-label">INPUT</span>
+          </div>
+          <label for="answerText" class="field-label">Answer to verify</label>
+          <textarea id="answerText" rows="7" spellcheck="false"></textarea>
+          <div class="answer-footer">
+            <span id="wordCount">0 words</span>
+            <button class="primary-button" id="verifyButton" type="button">Run verification <span>→</span></button>
+          </div>
+          <p class="hint">Choose a scenario or edit the sample answer, then run the demo verification.</p>
+        </div>
+
+        <div class="panel settings-panel">
+          <div class="panel-heading">
+            <div><span class="step">02</span><h3>Verification settings</h3></div>
+          </div>
+          <div class="setting-row">
+            <div><strong>Claim extraction</strong><small>Split answer into checkable statements</small></div>
+            <span class="toggle on"></span>
+          </div>
+          <div class="setting-row">
+            <div><strong>Evidence matching</strong><small>Compare claims against reference text</small></div>
+            <span class="toggle on"></span>
+          </div>
+          <div class="setting-row">
+            <div><strong>Missing fact detection</strong><small>Check required facts and qualifications</small></div>
+            <span class="toggle on"></span>
+          </div>
+          <div class="setting-note"><span>i</span> This website uses prewritten test results from <code>demo-data.json</code>. It does not call the live Python backend.</div>
+        </div>
+      </section>
+
+      <section class="results-section" id="resultsSection">
+        <div class="results-heading">
+          <div><span class="step">03</span><h3>Verification report</h3></div>
+          <span class="muted-label" id="reportStatus">READY TO RUN</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card"><span>Total claims</span><strong id="metricTotal">—</strong><small>Extracted statements</small></div>
+          <div class="metric-card"><span>Supported</span><strong class="green" id="metricSupported">—</strong><small>Evidence supports claim</small></div>
+          <div class="metric-card"><span>Partial / contradicted</span><strong class="amber" id="metricPartial">—</strong><small>Needs attention</small></div>
+          <div class="metric-card"><span>Unsupported</span><strong class="red" id="metricUnsupported">—</strong><small>No valid supporting quote</small></div>
+        </div>
+
+        <div class="panel claims-panel">
+          <div class="panel-heading"><div><h3>Claim-level results</h3></div><span class="muted-label">CLAIMS & EVIDENCE</span></div>
+          <div id="claimsList" class="empty-state">Run a test scenario to see claim-level results.</div>
+        </div>
+
+        <div class="panel missing-panel">
+          <div class="panel-heading"><div><h3>Required facts check</h3></div><span class="muted-label">COMPLETENESS</span></div>
+          <div id="factsList" class="empty-state">Required-fact checks will appear here.</div>
+        </div>
+      </section>
+
+      <footer>
+        <span>GroundCheck AI · Claim verification demo</span>
+        <span>Static frontend · Sample data only</span>
+      </footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
