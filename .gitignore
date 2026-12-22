@@ -1,0 +1,22 @@
+# Environment
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Vector database
+vector_db/
+
+# Uploaded documents
+uploads/
+
+# Build files
+build/
+dist/
+*.egg-info/

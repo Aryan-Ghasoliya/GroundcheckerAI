@@ -1,0 +1,33 @@
+
+# API framework
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+python-multipart>=0.0.9
+
+# LangChain framework
+langchain>=1.2,<2.0
+langchain-core>=1.2,<2.0
+langchain-community>=0.4,<1.0
+langchain-text-splitters>=1.1,<2.0
+
+# LLM integration
+langchain-groq>=1.2,<2.0
+
+# Embeddings
+langchain-huggingface>=1.2,<2.0
+sentence-transformers>=3.0,<6.0
+
+# Vector database
+langchain-chroma>=1.1,<2.0
+chromadb>=1.0,<2.0
+
+# PDF processing
+pypdf>=5.0,<7.0
+
+# Configuration and validation
+python-dotenv>=1.0,<2.0
+pydantic>=2.8,<3.0
+
+# Testing
+pytest>=8.0,<10.0
+httpx>=0.27,<1.0
